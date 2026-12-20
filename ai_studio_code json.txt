@@ -1,0 +1,19 @@
+{
+  "name": "next-ai",
+  "version": "1.0.0",
+  "description": "NEXT AI — Your Personal Artificial Intelligence",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.11.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

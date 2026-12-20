@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>NEXT AI — Your Personal Artificial Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-app: #f6f8fc;
+      --bg-sidebar: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f0f4f9;
+      --bg-hover: #e8eef7;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-2: #06b6d4;
+      --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      --user-bubble: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      --user-text: #ffffff;
+      --ai-bubble: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.1);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --sidebar-width: 290px;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-sidebar: #111827;
+      --bg-surface: #1e293b;
+      --bg-surface-2: #162033;
+      --bg-hover: #26334a;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #293548;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --ai-bubble: #1e293b;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --danger-bg: rgba(239, 68, 68, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Oriya',
+                   'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Tamil',
+                   'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam',
+                   'Noto Nastaliq Urdu', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100dvh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      z-index: 40;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .close-sidebar-mobile {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .new-chat-btn {
+      margin: 14px 16px 10px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent-gradient);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+      min-height: 44px;
+    }
+    .new-chat-btn:active { transform: scale(0.99); }
+
+    .history-label {
+      padding: 8px 18px 6px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clear-all-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .clear-all-btn:hover { color: var(--danger); background: var(--bg-hover); }
+
+    .chat-history-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 10px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+      min-height: 44px;
+    }
+    .history-item:hover { background: var(--bg-hover); }
+    .history-item.active {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+    }
+
+    .history-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-title {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .history-delete {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .history-delete:hover { color: var(--danger); background: var(--danger-bg); }
+
+    .sidebar-footer {
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-text-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .icon-text-btn:hover { background: var(--bg-hover); }
+
+    /* Main Area */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-width: 0;
+      position: relative;
+    }
+
+    .top-bar {
+      min-height: 62px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .top-status {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .top-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+    .status-dot.warn { background: var(--warning); }
+    .status-dot.err { background: var(--danger); }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      max-width: 175px;
+    }
+
+    .circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .circle-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(79, 70, 229, 0.12);
+    }
+
+    /* Chat Area */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 14px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chat-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Welcome Screen */
+    .welcome-card {
+      text-align: center;
+      padding: 20px 10px;
+      margin: 4px auto;
+      max-width: 720px;
+    }
+
+    .welcome-logo {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .welcome-card h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .welcome-tagline {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .lang-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .lang-pill {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .lang-pill:hover, .lang-pill.selected {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(79, 70, 229, 0.08);
+    }
+
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .starter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+    }
+    .starter-card:hover { border-color: var(--accent); }
+    .starter-card strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    .starter-card span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* Message Bubbles */
+    .message-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      animation: fadeInUp 0.2s ease;
+    }
+    .message-row.user { flex-direction: row-reverse; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .avatar.ai {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar.user {
+      background: var(--accent-gradient);
+      color: #fff;
+    }
+
+    .message-content-wrap {
+      max-width: 82%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .message-row.user .message-content-wrap { align-items: flex-end; }
+
+    .bubble {
+      padding: 12px 15px;
+      border-radius: var(--radius-lg);
+      line-height: 1.6;
+      font-size: 0.96rem;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .message-row.user .bubble {
+      background: var(--user-bubble);
+      color: var(--user-text);
+      border-bottom-right-radius: 5px;
+    }
+
+    .message-row.ai .bubble {
+      background: var(--ai-bubble);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-bottom-left-radius: 5px;
+    }
+
+    .bubble.error-bubble {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .bubble p { margin-bottom: 8px; }
+    .bubble p:last-child { margin-bottom: 0; }
+    .bubble ul, .bubble ol { padding-left: 20px; margin: 6px 0; }
+    .bubble li { margin-bottom: 4px; }
+    .bubble pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 8px 0;
+      font-size: 0.85rem;
+    }
+    .bubble code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(148, 163, 184, 0.2);
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    .bubble pre code { background: none; padding: 0; }
+
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .msg-lang-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .msg-action-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .msg-action-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .retry-btn {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .retry-btn:hover { opacity: 0.9; background: var(--accent); color: #fff; }
+
+    /* Loading Indicator */
+    .loading-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+    .typing-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.4;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.75); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .loading-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Composer Area */
+    .composer-wrapper {
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: var(--bg-app);
+      border-top: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .composer-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+    }
+    .composer-box:focus-within { border-color: var(--accent); }
+
+    .composer-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.45;
+      resize: none;
+      min-height: 40px;
+      max-height: 130px;
+      padding: 8px 6px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .composer-input::placeholder { color: var(--text-muted); font-size: 14.5px; }
+
+    .mic-btn, .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mic-btn {
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+    }
+    .mic-btn.listening {
+      background: var(--danger);
+      color: #fff;
+      animation: pulseRing 1.3s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .send-btn {
+      background: var(--accent-gradient);
+      color: #fff;
+    }
+    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .composer-hint {
+      max-width: 820px;
+      margin: 6px auto 0;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Overlay & Modals */
+    .sidebar-overlay {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 35;
+    }
+    .sidebar-overlay.open {
+      display: block;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .status-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-gradient);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-danger {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Android & Mobile Responsive */
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(84vw, 300px);
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .menu-btn { display: flex; }
+      .close-sidebar-mobile { display: flex; }
+      .starter-grid { grid-template-columns: 1fr; }
+      .message-content-wrap { max-width: 88%; }
+      .lang-select { max-width: 132px; font-size: 0.8rem; }
+      .composer-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <button type="button" class="brand" id="brandBtn">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-label="NEXT AI Logo">
+          <defs>
+            <linearGradient id="nextAiGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="12" fill="url(#nextAiGrad)" />
+          <path d="M12 28V12L24 28V12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M29.5 9.5L30.6 12.4L33.5 13.5L30.6 14.6L29.5 17.5L28.4 14.6L25.5 13.5L28.4 12.4L29.5 9.5Z" fill="#E0F2FE" />
+        </svg>
+        <div class="brand-text">
+          <h1>NEXT AI</h1>
+          <p>Your Personal AI</p>
+        </div>
+      </button>
+
+      <button type="button" class="close-sidebar-mobile" id="closeSidebarBtn" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <button type="button" class="new-chat-btn" id="newChatBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      New Chat
+    </button>
+
+    <div class="history-label">
+      <span>Chat History</span>
+      <button type="button" class="clear-all-btn" id="clearAllBtn">Clear All</button>
+    </div>
+
+    <div class="chat-history-list" id="chatHistoryList"></div>
+
+    <div class="sidebar-footer">
+      <button type="button" class="icon-text-btn" id="themeToggleBtn">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+      <button type="button" class="icon-text-btn" id="openSettingsBtn">
+        ⚙️ Settings
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="top-bar">
+      <div class="top-left">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="top-status">
+          <div class="top-title" id="currentChatTitle">NEXT AI Assistant</div>
+          <div class="lang-indicator">
+            <span class="status-dot" id="serverStatusDot"></span>
+            <span id="detectedLangDisplay">Auto-Detect Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <select class="lang-select" id="langSelect" aria-label="Select Language">
+          <option value="auto">🌐 Auto Detect</option>
+          <optgroup label="Indian Languages">
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="sa">संस्कृतम् (Sanskrit)</option>
+          </optgroup>
+          <optgroup label="International Languages">
+            <option value="en">English</option>
+            <option value="es">Español (Spanish)</option>
+            <option value="fr">Français (French)</option>
+            <option value="de">Deutsch (German)</option>
+            <option value="ja">日本語 (Japanese)</option>
+            <option value="ko">한국어 (Korean)</option>
+            <option value="zh">中文 (Chinese)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="pt">Português (Portuguese)</option>
+            <option value="ru">Русский (Russian)</option>
+          </optgroup>
+        </select>
+
+        <button type="button" class="circle-btn" id="autoSpeakBtn" title="Toggle Auto Voice Output">
+          🔇
+        </button>
+      </div>
+    </header>
+
+    <div class="chat-scroll" id="chatScroll">
+      <div class="chat-container" id="chatContainer"></div>
+    </div>
+
+    <div class="composer-wrapper">
+      <div class="composer-box">
+        <button type="button" class="mic-btn" id="micBtn" aria-label="Voice input">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" x2="12" y1="19" y2="22" />
+          </svg>
+        </button>
+
+        <textarea
+          id="userInput"
+          class="composer-input"
+          rows="1"
+          enterkeyhint="send"
+          autocomplete="off"
+          placeholder="Type in Hindi, Odia, Bengali, English, or any language..."
+        ></textarea>
+
+        <button type="button" class="send-btn" id="sendBtn" aria-label="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+        </button>
+      </div>
+      <div class="composer-hint">
+        NEXT AI automatically detects your language &amp; replies in the same language. Powered securely by Gemini API.
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>NEXT AI Settings</h3>
+      <button type="button" class="circle-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="status-card" id="serverStatusBox">
+      Checking server connection...
+    </div>
+
+    <div class="form-group">
+      <label for="voiceRateRange">Voice Output Speed: <span id="voiceRateValue">1.0x</span></label>
+      <input type="range" id="voiceRateRange" min="0.7" max="1.4" step="0.1" value="1.0" style="width: 100%;" />
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="saveSettingsBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Clear Chat History?</h3>
+    </div>
+    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+      This will permanently remove all saved conversations from this device.
+    </p>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+      <button type="button" class="btn-danger" id="confirmOkBtn">Delete All</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const LANGUAGES = {
+    en: { name: "English", native: "English", bcp47: "en-IN", rtl: false },
+    hi: { name: "Hindi", native: "हिन्दी", bcp47: "hi-IN", rtl: false },
+    or: { name: "Odia", native: "ଓଡ଼ିଆ", bcp47: "or-IN", rtl: false },
+    bn: { name: "Bengali", native: "বাংলা", bcp47: "bn-IN", rtl: false },
+    pa: { name: "Punjabi", native: "ਪੰਜਾਬੀ", bcp47: "pa-IN", rtl: false },
+    gu: { name: "Gujarati", native: "ગુજરાતી", bcp47: "gu-IN", rtl: false },
+    mr: { name: "Marathi", native: "मराठी", bcp47: "mr-IN", rtl: false },
+    ta: { name: "Tamil", native: "தமிழ்", bcp47: "ta-IN", rtl: false },
+    te: { name: "Telugu", native: "తెలుగు", bcp47: "te-IN", rtl: false },
+    kn: { name: "Kannada", native: "ಕನ್ನಡ", bcp47: "kn-IN", rtl: false },
+    ml: { name: "Malayalam", native: "മലയാളം", bcp47: "ml-IN", rtl: false },
+    as: { name: "Assamese", native: "অসমীয়া", bcp47: "as-IN", rtl: false },
+    ur: { name: "Urdu", native: "اردو", bcp47: "ur-PK", rtl: true },
+    sa: { name: "Sanskrit", native: "संस्कृतम्", bcp47: "sa-IN", rtl: false },
+    es: { name: "Spanish", native: "Español", bcp47: "es-ES", rtl: false },
+    fr: { name: "French", native: "Français", bcp47: "fr-FR", rtl: false },
+    de: { name: "German", native: "Deutsch", bcp47: "de-DE", rtl: false },
+    ja: { name: "Japanese", native: "日本語", bcp47: "ja-JP", rtl: false },
+    ko: { name: "Korean", native: "한국어", bcp47: "ko-KR", rtl: false },
+    zh: { name: "Chinese", native: "中文", bcp47: "zh-CN", rtl: false },
+    ar: { name: "Arabic", native: "العربية", bcp47: "ar-SA", rtl: true },
+    pt: { name: "Portuguese", native: "Português", bcp47: "pt-BR", rtl: false },
+    ru: { name: "Russian", native: "Русский", bcp47: "ru-RU", rtl: false }
+  };
+
+  function detectLanguage(text) {
+    if (!text || !text.trim()) return "en";
+    const t = text.trim();
+
+    if (/[\u0B00-\u0B7F]/.test(t)) return "or";
+    if (/[\u0A00-\u0A7F]/.test(t)) return "pa";
+    if (/[\u0A80-\u0AFF]/.test(t)) return "gu";
+    if (/[\u0B80-\u0BFF]/.test(t)) return "ta";
+    if (/[\u0C00-\u0C7F]/.test(t)) return "te";
+    if (/[\u0C80-\u0CFF]/.test(t)) return "kn";
+    if (/[\u0D00-\u0D7F]/.test(t)) return "ml";
+
+    if (/[\u0980-\u09FF]/.test(t)) {
+      if (/[\u09F0\u09F1]/.test(t) || /(মই|আপুনি|নমস্কাৰ|অসমীয়া|কেনে|আছে|কৰিব|ধন্যবাদ)/.test(t)) {
+        return "as";
+      }
+      return "bn";
+    }
+
+    if (/[\u0900-\u097F]/.test(t)) {
+      if (/\u0933/.test(t) || /(मी|तुम्ही|आहे|आहेत|नाही|कसे|काय|मराठी|माझे|तुझे|आणि)/.test(t)) {
+        return "mr";
+      }
+      if (/(अहम्|भवान्|भवती|कथम्|अस्ति|किम्|संस्कृतम्|धन्यवादः|स्वागतम्|शुभम्|नमो नमः)/.test(t)) {
+        return "sa";
+      }
+      return "hi";
+    }
+
+    if (/[\u0600-\u06FF]/.test(t)) {
+      if (/[پچژگٹڈڑںہھے]/.test(t) || /(آپ|کیسے|ہیں|میں|شکریہ|کیا|اردو|سلام|ٹھیک)/.test(t)) {
+        return "ur";
+      }
+      return "ar";
+    }
+
+    if (/[\u3040-\u30FF]/.test(t)) return "ja";
+    if (/[\uAC00-\uD7AF\u1100-\u11FF]/.test(t)) return "ko";
+    if (/[\u4E00-\u9FFF]/.test(t)) return "zh";
+    if (/[\u0400-\u04FF]/.test(t)) return "ru";
+
+    const lower = t.toLowerCase();
+    if (/[¿¡]|\b(hola|gracias|buenos|cómo|estás|qué|español|ayuda|por favor)\b/.test(lower)) return "es";
+    if (/\b(bonjour|salut|merci|comment|allez|français|oui|non|pourquoi|pouvez)\b/.test(lower)) return "fr";
+    if (/\b(hallo|danke|guten|wie geht|deutsch|bitte|warum|können|ich bin)\b/.test(lower)) return "de";
+    if (/\b(olá|obrigado|obrigada|tudo bem|português|você|como vai|ajuda)\b/.test(lower)) return "pt";
+
+    return "en";
+  }
+
+  const STORAGE_KEY = "next_ai_state_v2";
+  let isGenerating = false;
+
+  let state = {
+    theme: "light",
+    autoSpeak: false,
+    selectedLang: "auto",
+    activeChatId: null,
+    chats: [],
+    voiceRate: 1.0
+  };
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === "object") {
+        state = { ...state, ...saved };
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        state.theme = "dark";
+      }
+    } catch { /* ignore */ }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch { /* ignore */ }
+  }
+
+  const el = {
+    sidebar: document.getElementById("sidebar"),
+    sidebarOverlay: document.getElementById("sidebarOverlay"),
+    menuBtn: document.getElementById("menuBtn"),
+    closeSidebarBtn: document.getElementById("closeSidebarBtn"),
+    brandBtn: document.getElementById("brandBtn"),
+    newChatBtn: document.getElementById("newChatBtn"),
+    clearAllBtn: document.getElementById("clearAllBtn"),
+    chatHistoryList: document.getElementById("chatHistoryList"),
+    themeToggleBtn: document.getElementById("themeToggleBtn"),
+    themeIcon: document.getElementById("themeIcon"),
+    themeLabel: document.getElementById("themeLabel"),
+    currentChatTitle: document.getElementById("currentChatTitle"),
+    serverStatusDot: document.getElementById("serverStatusDot"),
+    detectedLangDisplay: document.getElementById("detectedLangDisplay"),
+    langSelect: document.getElementById("langSelect"),
+    autoSpeakBtn: document.getElementById("autoSpeakBtn"),
+    chatScroll: document.getElementById("chatScroll"),
+    chatContainer: document.getElementById("chatContainer"),
+    userInput: document.getElementById("userInput"),
+    sendBtn: document.getElementById("sendBtn"),
+    micBtn: document.getElementById("micBtn"),
+    settingsModal: document.getElementById("settingsModal"),
+    openSettingsBtn: document.getElementById("openSettingsBtn"),
+    closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+    saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+    serverStatusBox: document.getElementById("serverStatusBox"),
+    voiceRateRange: document.getElementById("voiceRateRange"),
+    voiceRateValue: document.getElementById("voiceRateValue"),
+    confirmModal: document.getElementById("confirmModal"),
+    confirmCancelBtn: document.getElementById("confirmCancelBtn"),
+    confirmOkBtn: document.getElementById("confirmOkBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        showToast("Copied to clipboard");
+        return;
+      }
+    } catch { /* fallback below */ }
+
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Copied to clipboard");
+    } catch {
+      showToast("Copy failed on this browser");
+    }
+    ta.remove();
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    el.themeIcon.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    el.themeLabel.textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+  }
+
+  function formatMarkdown(text) {
+    let safe = text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    safe = safe.replace(/```(?:\w+)?\n?([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
+    safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+    safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    safe = safe.replace(/(?:^|\n)[•\-*]\s+(.+)/g, "\n<li>$1</li>");
+    safe = safe.replace(/(<li>[\s\S]*?<\/li>)/g, "<ul>$1</ul>");
+    safe = safe.split(/\n{2,}/).map(p => {
+      const trimmed = p.trim();
+      if (!trimmed) return "";
+      if (trimmed.startsWith("<pre>") || trimmed.startsWith("<ul>")) return trimmed;
+      return `<p>${trimmed.replace(/\n/g, "<br>")}</p>`;
+    }).join("");
+
+    return safe;
+  }
+
+  function getActiveChat() {
+    return state.chats.find(c => c.id === state.activeChatId) || null;
+  }
+
+  function updateHeaderStatus(langCode) {
+    const info = LANGUAGES[langCode] || LANGUAGES.en;
+    el.detectedLangDisplay.textContent =
+      state.selectedLang === "auto"
+        ? `Auto-Detected: ${info.name} (${info.native})`
+        : `Language: ${info.name} (${info.native})`;
+  }
+
+  async function checkServerHealth() {
+    try {
+      const res = await fetch("/api/health");
+      if (!res.ok) throw new Error("Server unreachable");
+      const data = await res.json();
+      el.serverStatusDot.className = data.apiConfigured ? "status-dot" : "status-dot warn";
+      el.serverStatusBox.innerHTML = data.apiConfigured
+        ? `✅ <strong>Connected to NEXT AI Server</strong><br>Model: <code>${data.model}</code><br>API key is stored securely on the server.`
+        : `⚠️ <strong>Server Running — API Key Missing</strong><br>Copy <code>.env.example</code> to <code>.env</code>, add <code>GEMINI_API_KEY</code>, and restart Node.js.`;
+    } catch {
+      el.serverStatusDot.className = "status-dot err";
+      el.serverStatusBox.innerHTML = `❌ <strong>Backend Server Offline</strong><br>Run <code>npm start</code> in your project folder and open <code>http://localhost:3000</code>.`;
+    }
+  }
+
+  function renderSidebar() {
+    el.chatHistoryList.innerHTML = "";
+    if (state.chats.length === 0) {
+      el.chatHistoryList.innerHTML = `<div style="padding:18px 12px;text-align:center;color:var(--text-muted);font-size:0.84rem;">No chat history yet.<br>Send a message to begin!</div>`;
+      return;
+    }
+
+    state.chats.forEach(chat => {
+      const item = document.createElement("div");
+      item.className = `history-item ${chat.id === state.activeChatId ? "active" : ""}`;
+      const langBadge = LANGUAGES[chat.lastLang]?.native || "English";
+
+      item.innerHTML = `
+        <div class="history-item-info">
+          <div class="history-title"></div>
+          <div class="history-meta">${langBadge} • ${chat.messages.length} msgs</div>
+        </div>
+        <button type="button" class="history-delete" aria-label="Delete chat">✕</button>
+      `;
+
+      item.querySelector(".history-title").textContent = chat.title || "New Chat";
+
+      item.addEventListener("click", (e) => {
+        if (e.target.closest(".history-delete")) return;
+        state.activeChatId = chat.id;
+        saveState();
+        renderAll();
+        closeMobileSidebar();
+      });
+
+      item.querySelector(".history-delete").addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.chats = state.chats.filter(c => c.id !== chat.id);
+        if (state.activeChatId === chat.id) {
+          state.activeChatId = state.chats[0]?.id || null;
+        }
+        saveState();
+        renderAll();
+      });
+
+      el.chatHistoryList.appendChild(item);
+    });
+  }
+
+  function renderWelcome() {
+    const starterPrompts = [
+      { title: "🇮🇳 हिन्दी में पूछें", text: "नमस्ते! आर्टिफिशियल इंटेलिजेंस क्या है, आसान भाषा में समझाएं।" },
+      { title: "🇮🇳 ଓଡ଼ିଆରେ ପଚାରନ୍ତୁ", text: "ନମସ୍କାର! ଓଡ଼ିଶାର ସଂସ୍କୃତି ବିଷୟରେ କିଛି ରୋଚକ ତଥ୍ୟ କୁହନ୍ତୁ।" },
+      { title: "🇮🇳 বাংলায় জিজ্ঞাসা করুন", text: "নমস্কার! সুস্থ থাকার ৫টি সহজ উপায় বলুন।" },
+      { title: "🌐 Ask in English", text: "Give me 5 productivity tips I can use today." }
+    ];
+
+    const nativeBadges = [
+      ["hi", "हिन्दी"], ["or", "ଓଡ଼ିଆ"], ["bn", "বাংলা"], ["pa", "ਪੰਜਾਬੀ"],
+      ["gu", "ગુજરાતી"], ["mr", "मराठी"], ["ta", "தமிழ்"], ["te", "తెలుగు"],
+      ["kn", "ಕನ್ನಡ"], ["ml", "മലയാളം"], ["as", "অসমীয়া"], ["ur", "اردو"],
+      ["sa", "संस्कृतम्"], ["en", "English"], ["es", "Español"], ["fr", "Français"], ["ja", "日本語"]
+    ];
+
+    const welcome = document.createElement("div");
+    welcome.className = "welcome-card";
+    welcome.innerHTML = `
+      <div class="welcome-logo">
+        <svg width="42" height="42" viewBox="0 0 40 40" fill="none">
+          <defs>
+            <linearGradient id="wGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="12" fill="url(#wGrad)" />
+          <path d="M12 28V12L24 28V12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M29.5 9.5L30.6 12.4L33.5 13.5L30.6 14.6L29.5 17.5L28.4 14.6L25.5 13.5L28.4 12.4L29.5 9.5Z" fill="#E0F2FE" />
+        </svg>
+      </div>
+      <h2>Welcome to NEXT AI</h2>
+      <p class="welcome-tagline">Your Personal Artificial Intelligence — Ask anything in your own language.</p>
+      <div class="lang-badges">
+        ${nativeBadges.map(([code, label]) => `<button type="button" class="lang-pill ${state.selectedLang === code ? "selected" : ""}" data-lang="${code}">${label}</button>`).join("")}
+      </div>
+      <div class="starter-grid">
+        ${starterPrompts.map(p => `
+          <button type="button" class="starter-card" data-prompt="${p.text.replace(/"/g, "&quot;")}">
+            <strong>${p.title}</strong>
+            <span>${p.text}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+
+    welcome.querySelectorAll(".lang-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.lang;
+        state.selectedLang = code;
+        el.langSelect.value = code;
+        saveState();
+        updateHeaderStatus(code);
+        renderWelcomeOnlySelection();
+        showToast(`Language set to ${LANGUAGES[code].name}`);
+        el.userInput.focus();
+      });
+    });
+
+    welcome.querySelectorAll(".starter-card").forEach(card => {
+      card.addEventListener("click", () => {
+        el.userInput.value = card.dataset.prompt;
+        autoResizeTextarea();
+        sendMessage();
+      });
+    });
+
+    el.chatContainer.appendChild(welcome);
+  }
+
+  function renderWelcomeOnlySelection() {
+    el.chatContainer.querySelectorAll(".lang-pill").forEach(btn => {
+      btn.classList.toggle("selected", btn.dataset.lang === state.selectedLang);
+    });
+  }
+
+  function renderMessages() {
+    el.chatContainer.innerHTML = "";
+    const chat = getActiveChat();
+
+    if (!chat || chat.messages.length === 0) {
+      el.currentChatTitle.textContent = "NEXT AI Assistant";
+      if (state.selectedLang === "auto") {
+        el.detectedLangDisplay.textContent = "Auto-Detect Ready (All Languages)";
+      } else {
+        updateHeaderStatus(state.selectedLang);
+      }
+      renderWelcome();
+      return;
+    }
+
+    el.currentChatTitle.textContent = chat.title || "NEXT AI Chat";
+    if (chat.lastLang) updateHeaderStatus(chat.lastLang);
+
+    chat.messages.forEach(msg => appendMessageDOM(msg));
+    scrollToBottom();
+  }
+
+  function appendMessageDOM(msg) {
+    const row = document.createElement("div");
+    row.className = `message-row ${msg.role === "user" ? "user" : "ai"}`;
+    const langMeta = LANGUAGES[msg.lang] || LANGUAGES.en;
+    const dirAttr = langMeta.rtl ? 'dir="rtl"' : "";
+
+    const avatarHtml = msg.role === "user"
+      ? `<div class="avatar user">You</div>`
+      : `<div class="avatar ai">
+           <svg width="20" height="20" viewBox="0 0 40 40" fill="none">
+             <defs><linearGradient id="mG" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+             <rect width="40" height="40" rx="12" fill="url(#mG)"/>
+             <path d="M12 28V12L24 28V12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+           </svg>
+         </div>`;
+
+    const formatted = msg.role === "user"
+      ? `<p>${msg.content.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")}</p>`
+      : formatMarkdown(msg.content);
+
+    row.innerHTML = `
+      ${avatarHtml}
+      <div class="message-content-wrap">
+        <div class="bubble ${msg.isError ? "error-bubble" : ""}" ${dirAttr}>${formatted}</div>
+        <div class="msg-actions">
+          <span class="msg-lang-tag">${langMeta.native}</span>
+          ${msg.role === "assistant" && !msg.isError ? `
+            <button type="button" class="msg-action-btn speak-btn">🔊 Listen</button>
+            <button type="button" class="msg-action-btn copy-btn">📋 Copy</button>
+          ` : ""}
+          ${msg.isError && msg.retryText ? `
+            <button type="button" class="msg-action-btn retry-btn">↻ Retry</button>
+          ` : ""}
+        </div>
+      </div>
+    `;
+
+    row.querySelector(".speak-btn")?.addEventListener("click", () => speakText(msg.content, msg.lang));
+    row.querySelector(".copy-btn")?.addEventListener("click", () => copyToClipboard(msg.content));
+    row.querySelector(".retry-btn")?.addEventListener("click", () => {
+      const chat = getActiveChat();
+      if (chat) {
+        chat.messages = chat.messages.filter(m => !m.isError);
+        saveState();
+      }
+      sendMessage(msg.retryText, true);
+    });
+
+    el.chatContainer.appendChild(row);
+  }
+
+  function showLoadingIndicator() {
+    removeLoadingIndicator();
+    const row = document.createElement("div");
+    row.className = "message-row ai";
+    row.id = "loadingIndicator";
+    row.innerHTML = `
+      <div class="avatar ai">AI</div>
+      <div class="message-content-wrap">
+        <div class="bubble">
+          <div class="loading-wrap">
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+            <span class="loading-text">NEXT AI is thinking...</span>
+          </div>
+        </div>
+      </div>
+    `;
+    el.chatContainer.appendChild(row);
+    scrollToBottom();
+  }
+
+  function removeLoadingIndicator() {
+    document.getElementById("loadingIndicator")?.remove();
+  }
+
+  function scrollToBottom() {
+    requestAnimationFrame(() => {
+      el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+    });
+  }
+
+  function speakText(rawText, langCode) {
+    if (!("speechSynthesis" in window)) {
+      showToast("Voice output is not supported on this browser.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const cleanText = rawText.replace(/```[\s\S]*?```/g, "code block").replace(/[*_`#•]/g, "").trim();
+    if (!cleanText) return;
+
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    const targetBcp = LANGUAGES[langCode]?.bcp47 || "en-IN";
+    utterance.lang = targetBcp;
+    utterance.rate = parseFloat(state.voiceRate) || 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const shortLang = targetBcp.split("-")[0];
+    const matched = voices.find(v => v.lang.toLowerCase() === targetBcp.toLowerCase())
+                 || voices.find(v => v.lang.toLowerCase().startsWith(shortLang));
+    if (matched) utterance.voice = matched;
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  let recognition = null;
+  let isListening = false;
+
+  function toggleVoiceInput() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      showToast("Voice input requires Chrome, Edge, or Safari.");
+      return;
+    }
+    if (isListening && recognition) {
+      recognition.stop();
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    const activeLang = state.selectedLang === "auto"
+      ? (getActiveChat()?.lastLang || "en")
+      : state.selectedLang;
+
+    recognition.lang = LANGUAGES[activeLang]?.bcp47 || "en-IN";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+
+    recognition.onstart = () => {
+      isListening = true;
+      el.micBtn.classList.add("listening");
+      showToast(`Listening (${LANGUAGES[activeLang]?.native || "English"})...`);
+    };
+
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      el.userInput.value = transcript;
+      autoResizeTextarea();
+    };
+
+    recognition.onerror = (event) => {
+      showToast(event.error === "not-allowed" ? "Microphone permission denied." : `Voice input error: ${event.error}`);
+    };
+
+    recognition.onend = () => {
+      isListening = false;
+      el.micBtn.classList.remove("listening");
+      if (el.userInput.value.trim()) {
+        sendMessage();
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch {
+      showToast("Unable to start microphone.");
+    }
+  }
+
+  function startNewChat() {
+    window.speechSynthesis?.cancel();
+    state.activeChatId = null;
+    saveState();
+    renderAll();
+    closeMobileSidebar();
+    el.userInput.focus();
+  }
+
+  async function sendMessage(overrideText = null, isRetry = false) {
+    if (isGenerating) return;
+
+    const text = (typeof overrideText === "string" ? overrideText : el.userInput.value).trim();
+    if (!text) return;
+
+    window.speechSynthesis?.cancel();
+
+    const detectedLang = state.selectedLang === "auto" ? detectLanguage(text) : state.selectedLang;
+    updateHeaderStatus(detectedLang);
+
+    let chat = getActiveChat();
+    if (!chat) {
+      chat = {
+        id: "chat_" + Date.now(),
+        title: text.slice(0, 38) + (text.length > 38 ? "..." : ""),
+        lastLang: detectedLang,
+        messages: []
+      };
+      state.chats.unshift(chat);
+      state.activeChatId = chat.id;
+    }
+
+    chat.lastLang = detectedLang;
+
+    if (!isRetry) {
+      chat.messages.push({ role: "user", content: text, lang: detectedLang, time: Date.now() });
+      el.userInput.value = "";
+      autoResizeTextarea();
+    }
+
+    isGenerating = true;
+    el.sendBtn.disabled = true;
+
+    saveState();
+    renderSidebar();
+    renderMessages();
+    showLoadingIndicator();
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+    try {
+      const cleanHistory = chat.messages.filter(m => !m.isError);
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          history: cleanHistory,
+          language: state.selectedLang,
+          detectedLanguage: detectedLang
+        }),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      let data = {};
+      try {
+        data = await res.json();
+      } catch {
+        throw new Error("Server returned an unexpected response.");
+      }
+
+      if (!res.ok) {
+        throw new Error(data.error || `Server error (${res.status})`);
+      }
+
+      removeLoadingIndicator();
+
+      const replyLang = state.selectedLang === "auto" ? detectLanguage(data.reply) : state.selectedLang;
+      chat.lastLang = replyLang;
+      updateHeaderStatus(replyLang);
+
+      const aiMsg = {
+        role: "assistant",
+        content: data.reply,
+        lang: replyLang,
+        time: Date.now()
+      };
+      chat.messages.push(aiMsg);
+      saveState();
+      renderSidebar();
+      appendMessageDOM(aiMsg);
+      scrollToBottom();
+
+      if (state.autoSpeak) {
+        speakText(data.reply, replyLang);
+      }
+    } catch (err) {
+      clearTimeout(timeoutId);
+      removeLoadingIndicator();
+
+      const friendlyError =
+        err.name === "AbortError"
+          ? "Request timed out. Please check your internet connection and try again."
+          : err.message === "Failed to fetch"
+          ? "Cannot connect to the NEXT AI backend server. Make sure `npm start` is running and you opened http://localhost:3000."
+          : err.message;
+
+      const errMsg = {
+        role: "assistant",
+        content: `⚠️ **Error:** ${friendlyError}`,
+        lang: "en",
+        isError: true,
+        retryText: text,
+        time: Date.now()
+      };
+      chat.messages.push(errMsg);
+      saveState();
+      appendMessageDOM(errMsg);
+      scrollToBottom();
+    } finally {
+      isGenerating = false;
+      el.sendBtn.disabled = false;
+    }
+  }
+
+  function autoResizeTextarea() {
+    el.userInput.style.height = "auto";
+    el.userInput.style.height = Math.min(el.userInput.scrollHeight, 130) + "px";
+  }
+
+  function openMobileSidebar() {
+    el.sidebar.classList.add("open");
+    el.sidebarOverlay.classList.add("open");
+  }
+
+  function closeMobileSidebar() {
+    el.sidebar.classList.remove("open");
+    el.sidebarOverlay.classList.remove("open");
+  }
+
+  function renderAll() {
+    applyTheme();
+    el.langSelect.value = state.selectedLang;
+    el.autoSpeakBtn.classList.toggle("active", state.autoSpeak);
+    el.autoSpeakBtn.textContent = state.autoSpeak ? "🔊" : "🔇";
+    renderSidebar();
+    renderMessages();
+  }
+
+  // Event Listeners
+  el.menuBtn.addEventListener("click", openMobileSidebar);
+  el.closeSidebarBtn.addEventListener("click", closeMobileSidebar);
+  el.sidebarOverlay.addEventListener("click", closeMobileSidebar);
+  el.brandBtn.addEventListener("click", startNewChat);
+  el.newChatBtn.addEventListener("click", startNewChat);
+
+  el.clearAllBtn.addEventListener("click", () => {
+    if (state.chats.length === 0) {
+      showToast("No chats to clear");
+      return;
+    }
+    el.confirmModal.classList.add("open");
+  });
+
+  el.confirmCancelBtn.addEventListener("click", () => el.confirmModal.classList.remove("open"));
+  el.confirmOkBtn.addEventListener("click", () => {
+    state.chats = [];
+    state.activeChatId = null;
+    saveState();
+    el.confirmModal.classList.remove("open");
+    renderAll();
+    showToast("All chat history deleted");
+  });
+
+  el.themeToggleBtn.addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    saveState();
+    applyTheme();
+  });
+
+  el.langSelect.addEventListener("change", (e) => {
+    state.selectedLang = e.target.value;
+    saveState();
+    if (state.selectedLang === "auto") {
+      el.detectedLangDisplay.textContent = "Auto-Detect Ready (All Languages)";
+    } else {
+      updateHeaderStatus(state.selectedLang);
+    }
+    renderWelcomeOnlySelection();
+  });
+
+  el.autoSpeakBtn.addEventListener("click", () => {
+    state.autoSpeak = !state.autoSpeak;
+    if (!state.autoSpeak) window.speechSynthesis?.cancel();
+    saveState();
+    el.autoSpeakBtn.classList.toggle("active", state.autoSpeak);
+    el.autoSpeakBtn.textContent = state.autoSpeak ? "🔊" : "🔇";
+    showToast(state.autoSpeak ? "Auto Voice Output: ON" : "Auto Voice Output: OFF");
+  });
+
+  el.micBtn.addEventListener("click", toggleVoiceInput);
+  el.sendBtn.addEventListener("click", () => sendMessage());
+
+  el.userInput.addEventListener("input", autoResizeTextarea);
+  el.userInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  el.openSettingsBtn.addEventListener("click", () => {
+    el.voiceRateRange.value = state.voiceRate;
+    el.voiceRateValue.textContent = state.voiceRate + "x";
+    checkServerHealth();
+    el.settingsModal.classList.add("open");
+  });
+  el.closeSettingsBtn.addEventListener("click", () => el.settingsModal.classList.remove("open"));
+  el.saveSettingsBtn.addEventListener("click", () => {
+    state.voiceRate = parseFloat(el.voiceRateRange.value);
+    saveState();
+    el.settingsModal.classList.remove("open");
+    showToast("Settings saved");
+  });
+  el.voiceRateRange.addEventListener("input", (e) => {
+    el.voiceRateValue.textContent = e.target.value + "x";
+  });
+
+  // Init
+  loadState();
+  renderAll();
+  checkServerHealth();
+</script>
+</body>
+</html>
