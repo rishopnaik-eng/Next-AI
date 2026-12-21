@@ -1848,5 +1848,100 @@
   renderAll();
   checkServerHealth();
 </script>
+  <style>
+#nextImageStudio {
+  padding: 20px;
+  color: white;
+  background: #111827;
+  border-radius: 18px;
+  margin: 15px;
+  font-family: Arial, sans-serif;
+}
+#nextImageStudio h2 {
+  color: #22d3ee;
+  text-align: center;
+}
+.nai-card {
+  background: #1f2937;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 14px;
+}
+.nai-card input, .nai-card textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 9px;
+  border: 1px solid #475569;
+  background: #111827;
+  color: white;
+  box-sizing: border-box;
+}
+.nai-card button {
+  background: #6366f1;
+  color: white;
+  border: 0;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 10px;
+  width: 100%;
+}
+#naiPreview {
+  max-width: 100%;
+  margin-top: 12px;
+  border-radius: 12px;
+}
+</style>
+
+<div id="nextImageStudio">
+  <h2>✨ NEXT AI IMAGE STUDIO</h2>
+  <p style="text-align:center">Create • Edit • Enhance</p>
+
+  <div class="nai-card">
+    <h3>🎨 Text to Image</h3>
+    <textarea id="naiPrompt"
+      placeholder="Describe your dream image..."></textarea>
+    <button onclick="alert('AI Image Generation API will be connected in the next step.')">
+      Generate Image
+    </button>
+  </div>
+
+  <div class="nai-card">
+    <h3>🖼️ AI Photo Editor</h3>
+    <input type="file" id="naiUpload" accept="image/*">
+    <img id="naiPreview" style="display:none">
+  </div>
+
+  <div class="nai-card">
+    <h3>✨ Photo Enhance</h3>
+    <button onclick="naiEnhance()">Enhance Preview</button>
+    <p style="font-size:12px;color:#cbd5e1">
+      Free preview enhancement. AI enhancement will be connected later.
+    </p>
+  </div>
+</div>
+
+<script>
+const naiUpload = document.getElementById("naiUpload");
+const naiPreview = document.getElementById("naiPreview");
+
+naiUpload.addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  naiPreview.src = URL.createObjectURL(file);
+  naiPreview.style.display = "block";
+  naiPreview.style.filter = "none";
+});
+
+function naiEnhance() {
+  if (!naiPreview.src) {
+    alert("Please upload a photo first.");
+    return;
+  }
+  naiPreview.style.filter =
+    "brightness(1.08) contrast(1.12) saturate(1.15)";
+}
+</script>
 </body>
 </html>
