@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-4-neon"];
 
 app.use(express.json({ limit: "1mb" }));
