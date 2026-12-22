@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI } from "@google/genai";
+import multer from "multer";
 
 dotenv.config();
 
@@ -10,6 +11,19 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024
+  },
+  fileFilter: (req, file, cb) => {
+    if (["image/jpeg", "image/png", "image/webp"].includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error("Only JPG, PNG and WebP images are allowed."));
+    }
+  }
+});
 const PORT = Number(process.env.PORT) || 3000;
 const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-4-neon"];
@@ -225,6 +239,79 @@ Format answers cleanly using short paragraphs, bullet points, or code blocks whe
   }
 });
 
+// NEXT AI - AI Photo Editor
+app.post("/api/edit-image", upload.single("photo"), async (req, res) => {
+  try {
+    if (!isApiKeyConfigured()) {
+      return res.status(503).json({
+        error: "Gemini API key is not configured."
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        error: "Please upload a JPG, PNG or WebP photo."
+      });
+    }
+
+    const prompt = String(req.body.prompt || "").trim();
+
+    if (!prompt) {
+      return res.status(400).json({
+        error: "Please describe how you want to edit the photo."
+      });
+    }
+
+    const ai = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY.trim()
+    });
+
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash-image",
+      contents: [
+        {
+          role: "user",
+          parts: [
+            {
+              inlineData: {
+                mimeType: req.file.mimetype,
+                data: req.file.buffer.toString("base64")
+              }
+            },
+            {
+              text: `Edit the uploaded photo according to these instructions: ${prompt}. Preserve the person's identity and facial features as much as possible.`
+            }
+          ]
+        }
+      ],
+      config: {
+        responseModalities: ["TEXT", "IMAGE"]
+      }
+    });
+
+    const parts = response.candidates?.[0]?.content?.parts || [];
+
+    const imagePart = parts.find(part => part.inlineData?.data);
+
+    if (!imagePart) {
+      return res.status(502).json({
+        error: "The AI did not return an edited image. Please try again."
+      });
+    }
+
+    res.json({
+      success: true,
+      image: `data:${imagePart.inlineData.mimeType};base64,${imagePart.inlineData.data}`
+    });
+
+  } catch (error) {
+    console.error("Photo Editing Error:", error.message);
+
+    res.status(500).json({
+      error: "Photo editing failed. Please try again later."
+    });
+  }
+});
 // Serve index.html for any other route
 app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
